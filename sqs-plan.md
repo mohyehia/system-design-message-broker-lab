@@ -67,10 +67,10 @@ Phases and the project come first; the **failure-experiment tables (1–12 and 1
 ## Phase 0 — Baseline (before building, ~2 h)
 Write down, from memory, how your current services use SQS/SNS. This is your "before" snapshot.
 
-- [ ] List queues, DLQs, `maxReceiveCount`, visibility timeouts, retention, and who consumes them
-- [ ] Note current retry behavior, error handling, and whether consumers are idempotent
-- [ ] Note existing alarms (queue depth, age of oldest message, DLQ count)
-- [ ] Read 2–3 sources only (AWS SQS developer guide on visibility timeout, DLQs, FIFO; plus *Message Queues in System Design* and *Common Problems in Message Queues* from README section 3)
+- [x] List queues, DLQs, `maxReceiveCount`, visibility timeouts, retention, and who consumes them
+- [x] Note current retry behavior, error handling, and whether consumers are idempotent
+- [x] Note existing alarms (queue depth, age of oldest message, DLQ count)
+- [x] Read 2–3 sources only (AWS SQS developer guide on visibility timeout, DLQs, FIFO; plus *Message Queues in System Design* and *Common Problems in Message Queues* from README section 3)
 
 **Output:** a short "current state + suspected gaps" note. Use it to prioritize the experiments below.
 

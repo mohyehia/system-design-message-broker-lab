@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: producer-demo
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        enabled: true
+      endpoint: http://localhost:4566
+aws:
+  sqs:
+    queue-name: system-design-lab
+server:
+  port: 9090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - metrics
+          - prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      show-components: always

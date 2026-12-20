@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: consumer-demo
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        enabled: true
+      endpoint: http://localhost:4566
+aws:
+  sqs:
+    queue-name: system-design-lab
+server:
+  port: 9091

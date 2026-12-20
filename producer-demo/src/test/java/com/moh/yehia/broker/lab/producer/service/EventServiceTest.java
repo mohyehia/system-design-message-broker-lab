@@ -17,12 +17,12 @@ public class EventServiceTest extends MinistackContainer {
     @Autowired
     private EventService eventService;
 
-    @Autowired
-    private SqsAsyncClient sqsAsyncClient;
+        @Autowired
+        private SqsAsyncClient sqsAsyncClient;
 
-    private final JsonMapper jsonMapper = new JsonMapper();
+        private final JsonMapper jsonMapper = new JsonMapper();
 
-    private static final String QUEUE_NAME = "system-design-lab";
+        private static final String QUEUE_NAME = "system-design-lab";
 
     @BeforeEach
     void setup() {

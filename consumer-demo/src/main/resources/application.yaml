@@ -14,5 +14,8 @@ spring:
 aws:
   sqs:
     queue-name: system-design-lab
+    longer-process-queue-name: system-design-lab-longer-process
+    failed-process-queue-name: system-design-lab-failed-process
+    manual-ack-queue-name: system-design-lab-manual-ack
 server:
   port: 9091

@@ -81,13 +81,13 @@ Write down, from memory, how your current services use SQS/SNS. This is your "be
 
 Learn by testing each behavior, not by reading:
 
-- [ ] **At-least-once delivery:** force a duplicate (kill the consumer after processing, before delete) and observe the redelivery
-- [ ] **Visibility timeout:** set it shorter than processing time; observe double-processing. Then fix it (right timeout, extending visibility)
-- [ ] **Long polling vs short polling:** compare empty receives and latency/cost
-- [ ] **Batching:** send/receive/delete in batches; handle partial batch failures
-- [ ] **Message attributes vs body**, size limit (256 KB) and the S3 pointer pattern for large payloads
-- [ ] **Delay queues / per-message delay** and message retention
-- [ ] **SQS basics to confirm in the docs:** max messages per receive (10), long-poll wait (up to 20 s), max visibility timeout, retention range, message size limit, in-flight limits, and `ChangeMessageVisibility`
+- [x] **At-least-once delivery:** force a duplicate (kill the consumer after processing, before delete) and observe the redelivery
+- [x] **Visibility timeout:** set it shorter than processing time; observe double-processing. Then fix it (right timeout, extending visibility)
+- [x] **Long polling vs short polling:** compare empty receives and latency/cost
+- [x] **Batching:** send/receive/delete in batches; handle partial batch failures
+- [x] **Message attributes vs body**, size limit (256 KB) and the S3 pointer pattern for large payloads
+- [x] **Delay queues / per-message delay** and message retention
+- [x] **SQS basics to confirm in the docs:** max messages per receive (10), long-poll wait (up to 20 s), max visibility timeout, retention range, message size limit, in-flight limits, and `ChangeMessageVisibility`
 
 **Questions you must be able to answer:** Why can the same message be processed twice? What exactly happens to a message when the consumer throws? What happens if processing takes longer than the visibility timeout?
 

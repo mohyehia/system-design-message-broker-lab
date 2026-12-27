@@ -96,13 +96,13 @@ Learn by testing each behavior, not by reading:
 ## Phase 2 — Failure handling
 **Build on the same project.**
 
-- [ ] **DLQ + `maxReceiveCount`:** send a poison message and watch it land in the DLQ
-- [ ] **DLQ configuration details:** DLQ type must match the source (standard/FIFO); DLQ retention should be longer than the source queue's (the original enqueue timestamp is kept); alarm on DLQ depth > 0
-- [ ] **Redrive:** DLQ-to-source redrive; build a safe runbook (inspect, fix, redrive, verify)
-- [ ] **Retry strategy:** immediate retry vs backoff. SQS has no native backoff — implement it by changing visibility timeout per attempt, or with a delay/retry queue
-- [ ] **Poison message handling:** distinguish retryable (timeouts, 5xx) from non-retryable (validation) errors and route accordingly
-- [ ] **Idempotent consumer:** choose the approach per consumer (see *Idempotency decision guide* below); test duplicate deliveries and concurrent consumers
-- [ ] **Graceful shutdown:** stop polling, finish in-flight messages, then exit (critical on EKS — pod termination/SIGTERM)
+- [x] **DLQ + `maxReceiveCount`:** send a poison message and watch it land in the DLQ
+- [x] **DLQ configuration details:** DLQ type must match the source (standard/FIFO); DLQ retention should be longer than the source queue's (the original enqueue timestamp is kept); alarm on DLQ depth > 0
+- [x] **Redrive:** DLQ-to-source redrive; build a safe runbook (inspect, fix, redrive, verify)
+- [x] **Retry strategy:** immediate retry vs backoff. SQS has no native backoff — implement it by changing visibility timeout per attempt, or with a delay/retry queue
+- [x] **Poison message handling:** distinguish retryable (timeouts, 5xx) from non-retryable (validation) errors and route accordingly
+- [x] **Idempotent consumer:** choose the approach per consumer (see *Idempotency decision guide* below); test duplicate deliveries and concurrent consumers
+- [x] **Graceful shutdown:** stop polling, finish in-flight messages, then exit (critical on EKS — pod termination/SIGTERM)
 
 **Questions:** How do you make a consumer safe to run twice? How do you replay a DLQ without causing a second incident? What is your retry budget before dead-lettering?
 

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: outbox-pattern
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        enabled: true
+      endpoint: http://localhost:4566
+  datasource:
+    url: jdbc:postgresql://localhost:5432/outbox
+    username: user
+    password: secret
+server:
+  port: 9092

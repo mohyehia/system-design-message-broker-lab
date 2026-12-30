@@ -22,7 +22,7 @@ public class ConsumerDemoApplication {
 
 }
 
-@Component
+//@Component
 class ApplicationRunner implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(ApplicationRunner.class);

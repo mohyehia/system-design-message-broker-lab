@@ -111,10 +111,10 @@ Learn by testing each behavior, not by reading:
 ## Phase 3 — Reliable publishing & fan-out
 - [ ] **Transactional outbox:** write the order and an outbox row in one DB transaction; a publisher sends to SNS/SQS. Test: crash between DB commit and publish — nothing is lost
 - [ ] **Outbox publisher correctness:** polling vs CDC, ordering, duplicate publishes (must be tolerated by consumers), cleanup of sent rows
-- [ ] **SNS → SQS fanout:** multiple queues subscribed to a topic; raw message delivery; **filter policies**; per-subscriber DLQs
-- [ ] **FIFO queues:** message group ID (ordering scope), deduplication ID, throughput limits, effect of a poison message blocking a group
-- [ ] **Standard vs FIFO decision:** write a decision note for when each is worth it (cost, throughput, ordering needs)
-- [ ] **Message contract:** schema, versioning, backward-compatible changes, correlation IDs in message attributes
+- [x] **SNS → SQS fanout:** multiple queues subscribed to a topic; raw message delivery; **filter policies**; per-subscriber DLQs
+- [x] **FIFO queues:** message group ID (ordering scope), deduplication ID, throughput limits, effect of a poison message blocking a group
+- [x] **Standard vs FIFO decision:** write a decision note for when each is worth it (cost, throughput, ordering needs)
+- [x] **Message contract:** schema, versioning, backward-compatible changes, correlation IDs in message attributes
 
 **Questions:** What guarantees does "exactly once" really give with FIFO? Where does ordering break? How do you evolve a message schema without breaking consumers?
 

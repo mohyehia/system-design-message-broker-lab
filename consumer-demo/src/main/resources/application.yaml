@@ -17,5 +17,6 @@ aws:
     longer-process-queue-name: system-design-lab-longer-process
     failed-process-queue-name: system-design-lab-failed-process
     manual-ack-queue-name: system-design-lab-manual-ack
+    fifo-queue: payment-queue.fifo
 server:
   port: 9091

@@ -25,7 +25,7 @@ public record Order(
                 null,
                 orderDTO.customerName(),
                 orderDTO.total(),
-                orderDTO.status(),
+                EventType.ORDER_CREATED.name(),
                 Instant.now()
         );
     }

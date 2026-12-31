@@ -8,7 +8,7 @@ spring:
       credentials:
         access-key: test
         secret-key: test
-      sqs:
+      sns:
         enabled: true
       endpoint: http://localhost:4566
   datasource:
@@ -17,3 +17,10 @@ spring:
     password: secret
 server:
   port: 9092
+
+sns:
+  topic-arn: arn:aws:sns:us-east-1:000000000000:order-events
+
+sqs:
+  payment-processing-queue: payment-processing-queue
+  shipping-processing-queue: shipping-processing-queue

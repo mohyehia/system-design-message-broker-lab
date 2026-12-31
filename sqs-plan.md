@@ -109,8 +109,8 @@ Learn by testing each behavior, not by reading:
 ---
 
 ## Phase 3 — Reliable publishing & fan-out
-- [ ] **Transactional outbox:** write the order and an outbox row in one DB transaction; a publisher sends to SNS/SQS. Test: crash between DB commit and publish — nothing is lost
-- [ ] **Outbox publisher correctness:** polling vs CDC, ordering, duplicate publishes (must be tolerated by consumers), cleanup of sent rows
+- [x] **Transactional outbox:** write the order and an outbox row in one DB transaction; a publisher sends to SNS/SQS. Test: crash between DB commit and publish — nothing is lost
+- [x] **Outbox publisher correctness:** polling vs CDC, ordering, duplicate publishes (must be tolerated by consumers), cleanup of sent rows
 - [x] **SNS → SQS fanout:** multiple queues subscribed to a topic; raw message delivery; **filter policies**; per-subscriber DLQs
 - [x] **FIFO queues:** message group ID (ordering scope), deduplication ID, throughput limits, effect of a poison message blocking a group
 - [x] **Standard vs FIFO decision:** write a decision note for when each is worth it (cost, throughput, ordering needs)
@@ -189,7 +189,7 @@ sqs-order-platform/
 ### Data model
 - `orders(id, customer_id, status, total, created_at)`
 - `outbox(id, aggregate_id, event_type, payload, headers, created_at, published_at NULL)` — index on `published_at IS NULL`
-- `processed_messages(message_id, consumer, processed_at)` with a **unique constraint on (message_id, consumer)**
+- `processed_messages(outbox_id, consumer, processed_at)` with a **unique constraint on (outbox_id, consumer)**
 
 ### Event contract
 - Envelope: `eventId` (UUID), `eventType`, `eventVersion`, `occurredAt`, `correlationId`, `payload`
